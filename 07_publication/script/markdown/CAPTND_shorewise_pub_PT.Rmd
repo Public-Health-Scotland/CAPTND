@@ -99,7 +99,7 @@ where the information is not available.
 <Div custom-style = "Bullet 1"> 
 **Age group:** Age in years is calculated at the point of referral from reported date 
 of birth. When date of birth is not reported, the first six digits of the CHI 
-number are used. Age is then grouped into 5-year age categories for reporting purposes.
+number are used. Age is then grouped into aggregated age categories for reporting purposes.
 </Div>
 
 <Div custom-style = "Bullet 1"> 
@@ -117,7 +117,7 @@ not have all five quintiles represented.
 <Div custom-style = "Bullet 1"> 
 **Referral received date / Referral date:** The date on which a health or social 
 care service receives a referral. If this cannot be provided, ‘Referral date’ is 
-used instead as these dates are often very similar. If neither of these fields are
+used instead as these dates are often similar. If neither of these fields are
 provided the individual’s record cannot be counted as it cannot be placed within 
 the time frame reported.
 </Div>
@@ -169,7 +169,7 @@ in the same quarter ending `r date_label_yr`.
 
 <Div custom-style = "Bullet 1"> 
 Of the `r figs_referrals$current_qt` referrals received, `r agesex_total_last_qt[[1,4]]`% 
-were for females and `r agesex_total_last_qt[[2,4]]`% for males. These proportions have remained fairly
+were for females and `r agesex_total_last_qt[[2,4]]`% for males. These proportions have remained largely
 static in the 15 months of reporting shown in the publication. 
 </Div>
 
@@ -201,7 +201,7 @@ resulting in a total DNA risk of `r figs_tot_apps[[1,3]] ` for all appointments.
 # Results and Commentary
 ## PT referrals
 
-For the quarter ending `r date_label`, there were a total of `r figs_referrals$current_qt`
+For the quarter ending `r date_label`, there were `r figs_referrals$current_qt`
 individuals referred to PT recorded in CAPTND. This was 
 `r ifelse(figs_referrals$diff_qt > 0, "an increase", "a decrease")` of 
 `r gsub("-", "", figs_referrals$diff_qt)` (`r gsub("-", "", figs_referrals$prop_qt)`%)
@@ -341,7 +341,7 @@ Figure 3 below shows the reported reason for referral non-acceptance in NHS Scot
 for the quarter ending `r date_label`. Please note that these are data under
 development and not all NHS boards are currently able to record this information.
 This accounts for the high proportion of referrals where non-acceptance reason
-was ‘Not recorded at board level’.  
+was ‘not recorded at board level’.  
 
 In PT the primary reason for referral non-acceptance was recorded as '
 `r ref_rej_reasons[[1,4]]`' (`r ref_rej_reasons[[1,7]]`%)`r ifelse(ref_rej_reasons[[1,4]] == "Unsuitable", " - meaning that the patient is unsuitable for the service to which they have been referred. A patient may be deemed unsuitable for PT because their needs would be better met within another mental health service, e.g. psychiatry", "")`.
@@ -409,7 +409,7 @@ reflective of improved data quality rather than necessarily representing an actu
 increase in service demand.  
 
 The Did Not Attend (DNA) risk is an important measure to consider, as DNA appointments
-are difficult to fill due to the unplanned nature of the non-attendance (see
+are difficult to fill because of the unplanned nature of the non-attendance (see
 [Glossary](#glossary) section for more information).  Of the `r figs_apps_qt$current_qt`
 total appointments in the quarter ending `r date_label`, the overall DNA risk was `r figs_tot_apps[[1,3]]`
 (`r figs_tot_apps[[1,2]]` appointments not attended). 
@@ -478,7 +478,7 @@ first appointment date a patient is offered in their treatment journey
 (see [Glossary](#glossary) section for more information).   
 
 The first contact DNA risk is represented as the proportion of all planned first
-contact appointments which were not attended. DNAs in first contact appointments
+contact appointments that were not attended. DNAs in first contact appointments
 represent a delay to treatment starting. The PT first contact DNA risk across NHS Scotland in the
 latest quarter was `r figs_1st_apps$"1st contact DNA rate"`, representing
 `r figs_1st_apps$"1st contact DNA"` of `r figs_1st_apps$"1st contact appointments"`
@@ -509,7 +509,7 @@ a. \ \ \ CAPTND extract `r data_analysis_latest_date`</Div>
 
 There is a suggestion that the first contact DNA risk percentage has becoming more consistent
 across some geographical regions over the last 15 calendar months, which is likely 
-due to the improving data quality in CAPTND. For PT, first contact DNA risk 
+because of the improving data quality in CAPTND. For PT, first contact DNA risk 
 appeared highest across the West and North regions up until September 2025. Rates across the 
 East region have since increased in line with the rest of Scotland. This is likely 
 attributable to changes in methodologies used to extract data at board level in NHS Lothian, 
@@ -523,7 +523,7 @@ knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise
 
 ```
 <Div custom-style = "Table or chart note">
-a. Variability in first contact DNA risk in the East region between `r date_label_5qt` and `r date_label` are likely due to NHS Lothian updating the report used for data extraction at board level.</Div>
+a. Variability in first contact DNA risk in the East region between `r date_label_5qt` and `r date_label` are likely because of NHS Lothian updating the report used for data extraction at board level.</Div>
     
 <br>        
     
