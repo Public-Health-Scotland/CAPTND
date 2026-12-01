@@ -129,20 +129,28 @@ append_quarter_ending <- function(df, date_col){
   
 }
 
+#count by health of treatment
 markdown_df <- df |>
-  filter(ref_rec_date_opti >= month_start) |> # apply date range filter
+  filter(ref_rec_date_opti >= month_start & ref_rec_date_opti <= month_end) |> # apply date range filter
   lazy_dt() |> 
   group_by(dataset_type, hb_name, ucpn, patient_id) |> 
   slice(1) |> ungroup() |>
   as.data.frame() |> 
-  select(dataset_type, treatment_hb = hb_name, ref_rec_date_opti, hscp2019name) |>
+  select(dataset_type, treatment_hb = hb_name, ref_rec_date_opti, hscp2019name, ref_acc_last_reported) |>
   left_join(hb_hscp_lookup, by = "hscp2019name") |> #join lookup to determine hb of residence
   append_quarter_ending(date_col = "ref_rec_date_opti") |>
-  select(dataset_type, treatment_hb, residence_hb = hb_residence, quarter_ending) |>
-  group_by(dataset_type, treatment_hb, residence_hb, quarter_ending) |>
+  select(dataset_type, treatment_hb, residence_hb = hb_residence, 
+         ref_acc_last_reported, quarter_ending) |>
+  group_by(dataset_type, treatment_hb, residence_hb, referral_status = ref_acc_last_reported, quarter_ending) |>
   mutate(residence_hb = case_when(is.na(residence_hb) ~ 'Unknown residency',
                                   TRUE ~ residence_hb),
+         referral_status = as.character(referral_status),
+         referral_status = case_when(referral_status == '1' ~ 'Accepted',
+                                     referral_status == '2' ~ 'Not accepted',
+                                     referral_status == '3' ~ 'Pending',
+                                     TRUE ~ referral_status),
          patient_count = n()) |>
-  distinct() |> ungroup()
+  distinct() |> ungroup() |>
+  arrange(dataset_type, quarter_ending, residence_hb, desc(patient_count))
 
 
