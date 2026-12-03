@@ -7,10 +7,11 @@
 
 # 1 - Set most recent month in data ------------------------------------
 most_recent_month_in_data <- as.Date("2026-10-01")
-month_end <- "2026-10-01"
+month_end <- as.Date("2026-10-01")
 
-df <- read_parquet(paste0(root_dir,'/swift_glob_completed_rtt.parquet')) |> 
-  filter(header_date <= most_recent_month_in_data)
+df <- read_parquet(paste0(root_dir,'/swift_glob_completed_rtt.parquet')) |>
+  mutate(header_date = floor_date(header_date, "month")) |>
+  filter(header_date <= ceiling_date(month_end, "month") - days(1))
 
 # 2 - Source functions -------------------------------------------------
 source("./07_publication/script/chapters/2_load_functions.R")
