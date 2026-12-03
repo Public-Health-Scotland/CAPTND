@@ -24,7 +24,8 @@ source("../../../data/secrets.R") # load passwords (saved here to avoid going to
 # Step 3 - Analyse Data ---------------------------------------------------
 
 df <- read_parquet(paste0(root_dir,'/swift_glob_completed_rtt.parquet')) |>
-  filter(header_date <= month_end)
+  mutate(header_date = floor_date(header_date, "month")) |>
+  filter(header_date <= ceiling_date(month_end, "month") - days(1))
 
 summarise_referrals(df)
 summarise_non_acceptance(df)
