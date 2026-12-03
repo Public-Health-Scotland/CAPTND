@@ -39,7 +39,7 @@ outcome_measures <- c("cgi_i", "pgi_i", "cgi_s")
 df_clinical_out <- df |>
   remove_borders_int_refs() |>
   filter(!is.na(cgi_i) | !is.na(pgi_i) | !is.na(cgi_s)) |> 
-  filter(header_date %in% date_range) |>
+  filter(header_date >= month_start & header_date <= ceiling_date(month_end, "month") - days(1)) |>
   select(all_of(data_keys), all_of(demographics), all_of(outcome_measures),header_date) |>
   arrange(ucpn, header_date) 
 
