@@ -14,17 +14,17 @@ create_bar_chart_ppmh <- function(){
 
 df_plot <- df_ppmh |>
   filter(ref_quarter_ending == month_end,
-         hb_name == "NHS Scotland",
-         sex_reported == "Female") |>
+         hb_name == "NHS Scotland") |>
   group_by(dataset_type, hb_name) |>
   mutate(total_ref = sum(count),
          perc_reason = round(count/total_ref*100, 1),
-         preg_perinatal = factor(preg_perinatal, levels = c("Currently pregnant", "Post-natal (within 12m)", "Not pregnant", "Not applicable", "Not known")))
+         preg_perinatal = factor(preg_perinatal, levels = c("Currently pregnant", "Post natal (within 12 months)", 
+                                                            "Not pregnant", "Not applicable", "Not known", "Data missing")))
 
 plot <- df_plot |>
   ggplot(aes(x = fct_rev(preg_perinatal), y = perc_reason))+
   geom_bar(stat = "identity", fill = "#3F3685")+
-  scale_x_discrete(labels = label_wrap(20)) +
+  scale_x_discrete(labels = scales::label_wrap(20)) +
   coord_flip()+
   labs(
     y = "Percentage of total referrals",

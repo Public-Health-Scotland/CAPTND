@@ -9,20 +9,20 @@
 create_bar_chart_veteran <- function(){
 
 # load data
-  df_vet <- read_parquet(paste0(shorewise_pub_data_dir, "/referrals_by_vet_status/referrals_vets_qr_hb.parquet"))
+  df_vet <- read_parquet(paste0(shorewise_pub_data_dir, "/referrals_by_vet_status/referrals_vets_qt_hb.parquet"))
 
 # plot
 df_vets <- df_vet |> #latest quarter NHSScotland
   filter(!!sym(hb_name_o) == 'NHS Scotland',
          ref_quarter_ending == max(ref_quarter_ending)) |>
   
-  mutate(vet_label = case_when(vet_label == "Data missing" ~ "Not known", TRUE ~ vet_label)) |> 
+  #mutate(vet_label = case_when(vet_label == "Data missing" ~ "Not known", TRUE ~ vet_label)) |> 
   group_by(!!sym(hb_name_o), vet_label) |>
   summarise(count = sum(count), .groups = "drop") |> 
   
   mutate(tot = sum(count),
          prop = round(count/tot*100, 1),
-         vet_label = factor(vet_label, levels = c("Yes", "No", "Not known")))
+         vet_label = factor(vet_label, levels = c("Yes", "No", "Not known", "Data missing")))
          # count2 = format(count, big.mark = ","),
          # count2 = trimws(count2),
          # label = paste0(prop, "% (", count2, ")"),
@@ -42,7 +42,7 @@ chart <- df_vets |>
   #   labels = scales::label_percent(),
   #   breaks = scales::breaks_extended(n = 5))+
   
-  scale_x_discrete(labels = label_wrap(20)) +
+  scale_x_discrete(labels = scales::label_wrap(20)) +
   coord_flip()+
   labs(
     y = "Percentage of total referrals",
