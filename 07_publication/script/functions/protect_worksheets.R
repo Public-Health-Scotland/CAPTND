@@ -170,11 +170,11 @@ protect_worksheets <- function(wb){
                    lockAutoFilter = FALSE, password = password_strong)
   
   addStyle(wb, "Tab 9", style = createStyle(locked = FALSE),
-           cols = 3, rows = 11, 
+           cols = 3, rows = 11:12, 
            stack = TRUE)
   
   addStyle(wb, "Tab 9", style = createStyle(locked = FALSE), cols = 1, rows = 1, stack = TRUE)
-  addStyle(wb, "Tab 9", style = createStyle(locked = FALSE),cols = 2:6, rows = 21, stack = TRUE)
+  addStyle(wb, "Tab 9", style = createStyle(locked = FALSE),cols = 2:6, rows = 22, stack = TRUE)
   
   # Tab 9 Data
   sheetVisibility(wb)[19] <- "hidden" # previously "veryHidden
