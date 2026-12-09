@@ -7,11 +7,18 @@ month_start <- as.Date(month_end - months(14))
 follow_up_end <- as.Date(ceiling_date(month_end, "month") - days(1) - months(12)) 
 follow_up_start <- as.Date(month_start - months(12))
 
+df_single_row <- df |> 
+  lazy_dt() |> 
+  group_by(!!!syms(data_keys)) |> 
+  slice(1) |> 
+  ungroup() |> 
+  as.data.frame() |> 
+  add_sex_description() |> 
+  tidy_age_group_order() |>
+  remove_borders_int_refs()
 
 # all patient re-referrals within 12 months in dataset 
-all_re_referrals <- df |>
-  remove_borders_int_refs() |>
-  filter(record_type_label == 'Referral') |>
+all_re_referrals <- df_single_row |>
   select(dataset_type, hb_name, ucpn, chi, ref_rec_date_opti, ref_acc_last_reported, 
          ref_rej_date, ref_rej_reason, ref_rej_act) |>
   distinct() |>
@@ -22,14 +29,16 @@ all_re_referrals <- df |>
 
 #re-referrals within 12 months that have taken place during 15 month publication period 
 all_re_ref_pub_period <- all_re_referrals|>
+  group_by(dataset_type, hb_name, chi) |>
+  arrange(ref_rec_date_opti, .by_group = TRUE) |>
   mutate(last_ref_date = lag(ref_rec_date_opti),
          last_acc_status = lag(ref_acc_last_reported),
          last_ref_rej_reason = lag(ref_rej_reason),
          last_ref_rej_action = lag(ref_rej_act)) |>
-  filter(ref_rec_date_opti >= month_start,
+  filter(ref_rec_date_opti >= month_start & ref_rec_date_opti <= month_end,
          last_ref_date >= follow_up_start,
          last_ref_date >= ref_rec_date_opti %m-% months(12),
-         !is.na(last_ref_date)) 
+         !is.na(last_ref_date)) |> ungroup()
 
 #all re-referrals during 15 month publication period - DENOMINATOR
 re_ref_denominator <- all_re_ref_pub_period |>
@@ -42,6 +51,16 @@ re_ref_numerator <- all_re_ref_pub_period |>
   group_by(dataset_type, hb_name) |>
   summarise(count = n()) |> ungroup()
 
+#all referrals
+all_referrals <- read_parquet(paste0(non_acc_dir, "non_acceptance_summary_", "quarter_hb.parquet")) |> 
+  ungroup() |>
+  select(quarter_ending, dataset_type, hb_name, total) |>
+  distinct() |>
+  group_by(dataset_type, hb_name) |>
+  mutate(pub_total = sum(total)) |>
+  select(-quarter_ending, -total) |>
+  distinct()
+
 #proportion of re-referrals that were accepted following previous non-acceptance
 re_ref_rate <- re_ref_denominator |>
   left_join(re_ref_numerator, by = c("dataset_type", "hb_name")) |>
@@ -53,7 +72,25 @@ re_ref_rate <- re_ref_denominator |>
                       across(!!sym(hb_name_o), ~"NHS Scotland"),
                       .groups = "drop")) |>
   mutate(prop = round(count/total*100, 1)) |>
-  write.xlsx("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/data/re_referral_rate_data.xlsx")
+  select(dataset_type, hb_name, tot_re_refs = total, rej_accept_re_refs = count, prop) |>
+  # write.xlsx("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/data/re_referral_rate_data.xlsx")
+  save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/rej_accept_re_referrals"))
+
+#proportion of total referrals that were re-referrals
+total_refs <- all_referrals |>
+  left_join(re_ref_denominator, by = c("dataset_type", "hb_name")) |>
+  group_by(dataset_type) %>%
+  mutate(total = case_when(is.na(total) & hb_name == 'NHS Scotland' ~ sum(total, na.rm = TRUE),
+                           TRUE ~ total), 
+         prop = round(total/pub_total*100, 1)) |>
+  select(dataset_type, hb_name, tot_refs = pub_total, tot_re_refs = total, prop) |>
+  #write.xlsx("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/data/total_re_referral_rate_data.xlsx")
+  save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/total_re_referrals"))
+
+
+
+
+
 
 
 
