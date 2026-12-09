@@ -301,7 +301,7 @@ for males.
 <Div custom-style = "Table or chart caption">Figure 1: Age distribution of CAMHS referrals by sex, NHS Scotland, from `r date_label_5qt` to `r date_label`</Div>
 ```{r Referrals sex & age chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals/referrals_sex_age_CAMHS.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals/referrals_sex_age_CAMHS.png"), rel_path = FALSE)
 
 ```
 
@@ -318,13 +318,13 @@ This demonstrates that a higher demand for CAMHS exists in areas of higher depri
 <Div custom-style = "Table or chart caption">Figure 2: Total referrals to CAMHS by SIMD quintile, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Referrals SIMD chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals/ref_simd_plot_last_qt_CAMHS.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals/referrals_simd_plot_last_qt_CAMHS.png"), rel_path = FALSE)
 
 ```
 
 ## Looked-after child and child protection status of CAMHS referrals
 
-Figure 3 shows the looked-after child status of individuals referred to CAMHS services
+Figure 3 shows the looked-after child status of individuals referred to CAMH services
 in NHS Scotland, for the quarter ending `r date_label`. Of the `r ref_lac[[1,6]]`
 CAMHS referrals in the latest quarter, `r ref_lac[[1,5]]` (`r ref_lac[[1,7]]`%)
 individuals were identified as a looked-after child at time of referral.  
@@ -332,11 +332,11 @@ individuals were identified as a looked-after child at time of referral.
 <Div custom-style = "Table or chart caption">Figure 3: Looked-after child status of CAMHS referrals, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Referrals LAC chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_lac/CAMHS_refs_by_lac.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_lac/CAMHS_refs_by_lac.png"), rel_path = FALSE)
 
 ```
 
-Figure 4 shows the Child Protection status of individuals referred to CAMHS services
+Figure 4 shows the Child Protection status of individuals referred to CAMH services
 in NHS Scotland, for the quarter ending `r date_label`. There were `r ref_child_prot[[1,5]]`
 (`r ref_child_prot[[1,7]]`%) individuals referred to CAMHS across NHS Scotland
 who were identified as on the Child Protection Register for the most recent
@@ -346,7 +346,7 @@ individuals was either missing or not known.
 <Div custom-style = "Table or chart caption">Figure 4: Child protection status of CAMHS referrals, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Referrals protection status chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_prot_status/CAMHS_refs_by_prot_status.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_prot_status/CAMHS_refs_by_prot_status.png"), rel_path = FALSE)
 
 ```
 
@@ -400,7 +400,7 @@ The next most common reason for referral non-acceptance was recorded as
 <Div custom-style = "Table or chart caption">Figure 5: Reasons for non-accepted referrals, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Non-acceptance reason chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/non_acceptance_reason/CAMHS_not_accepted_reason.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/non_acceptance_reason/CAMHS_not_accepted_reason.png"), rel_path = FALSE)
 
 ```
 <br>
@@ -418,7 +418,7 @@ the majority of individuals were '`r ref_rej_actions[[1,4]]`'
 <Div custom-style = "Table or chart caption">Figure 6: Actions taken following non-accepted referrals, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Non-acceptance action chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/non_acceptance_action/CAMHS_not_accepted_action.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/non_acceptance_action/CAMHS_not_accepted_action.png"), rel_path = FALSE)
 
 ```
 
@@ -431,10 +431,37 @@ ending `r date_label`, was '`r ref_source[[1,4]]`' (`r ref_source[[1,7]]`%), fol
 <Div custom-style = "Table or chart caption">Figure 7: Five most common sources of CAMHS referrals, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Referral source chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_ref_source/CAMHS_refs_by_ref_source_top5.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_ref_source/CAMHS_refs_by_ref_source_top5.png"), rel_path = FALSE)
 
 ```
 
+##CAMHS re-referrals
+
+Of the `r total_re_refs[[1,3]]` total CAMHS referrals received during the 15 month
+publication period across NHS Scotland, `r total_re_refs[[1,5]]`% (`r total_re_refs[[1,4]]`)
+were re-referrals to CAMHS. In this analysis, a referral received within the 15 
+month publication period, regardless of acceptance status, was considered a 
+re-referral if the received date was within 12 months of a previous referral to the 
+same health board for CAMHS treatment.     
+    
+When the acceptance status was considered, `r rej_accept_re_refs[[1,4]]` 
+(`r rej_accept_re_refs[[1,5]]`%) of the re-referrals received across NHS Scotland 
+for the 15 month publication period were for patients who'd had an accepted referral 
+within 12 months of a non-accepted referral to the same health board for CAMHS treatment. 
+A breakdown of the non-acceptance reason and action for the initial referral, as well 
+as a count of re-referrals by health board can be viewed in the accompanying [data files](https://publichealthscotland.scot/publications/child-adolescent-and-psychological-therapies-national-dataset-captnd/child-and-adolescent-mental-health-services-in-child-adolescent-and-psychological-therapies-national-dataset-2-march-2027/).
+    
+## CAMHS cross-boundary flow
+
+Across NHS Scotland, `r cross_border_refs[[1,5]]`% (`r cross_border_refs[[1,4]]`) of 
+total CAMHS referrals for the quarter ending `r date_label` were for patients referred 
+for treatment within their health board of residence based on the postcode recorded at the time 
+of referral. The remaining proportion illustrates the cross-boundary flow of CAMHS referrals 
+between health board regions, indicating when a referral for treatment 
+has been made for a patient to a health board that is outside their health board of residence 
+based on postcode at the time of referral. Breakdowns by health board and quarter can be seen 
+in the accompanying [data files](https://publichealthscotland.scot/publications/child-adolescent-and-psychological-therapies-national-dataset-captnd/child-and-adolescent-mental-health-services-in-child-adolescent-and-psychological-therapies-national-dataset-2-march-2027/).
+        
 ## CAMHS total appointments
 
 Across NHS Scotland, there were a total of `r figs_apps_qt$current_qt` appointments
@@ -488,7 +515,7 @@ in the most recent quarter (Figure 8).
 <Div custom-style = "Table or chart caption">Figure 8: Five most common contact locations for CAMHS appointments, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Appointment loc chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_loc/CAMHS_apps_by_loc_top5.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_loc/CAMHS_apps_by_loc_top5.png"), rel_path = FALSE)
 
 ```
 
@@ -504,7 +531,7 @@ CAMHS appointments across NHS Scotland for the most recent quarter (Figure 9).
 <Div custom-style = "Table or chart caption">Figure 9: Five most common professional groups conducting CAMHS appointments, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Professional group chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_prof/CAMHS_apps_by_prof_top5.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_prof/CAMHS_apps_by_prof_top5.png"), rel_path = FALSE)
 
 ```
 
@@ -559,7 +586,7 @@ board regions have tracked at similar rates month to month (Figure 10)
 <Div custom-style = "Table or chart caption">Figure 10: First contact DNA risk (%) by health board region, `r date_label_5qt` to `r date_label`^a^</Div>
 ```{r Appointment DNA rate table, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_firstcon/dna_rate_trend_region_CAMHS.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_firstcon/dna_rate_trend_region_CAMHS.png"), rel_path = FALSE)
 
 ```
 <Div custom-style = "Table or chart note">
@@ -578,7 +605,7 @@ section for more information).
 <Div custom-style = "Table or chart caption">Figure 11: First contact DNA risk (%) by SIMD quintile, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Appointment DNA rate by SIMD table, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_firstcon/dna_simd_plot_last_qt_CAMHS.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_firstcon/dna_simd_plot_last_qt_CAMHS.png"), rel_path = FALSE)
 
 ```
 

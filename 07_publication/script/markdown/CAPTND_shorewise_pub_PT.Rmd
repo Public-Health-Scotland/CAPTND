@@ -26,7 +26,7 @@ library(tidyverse)
 # define dataset selector variable
 dataset_choice <- "PT"
 
-# source data for tables and inline values
+#source data for tables and inline values
 source("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/scripts/luke/CAPTND/07_publication/script/functions/source_data_for_markdown.R", local = knitr::knit_global())
 ```
 
@@ -255,8 +255,6 @@ flextable(table_data, theme_fun = NULL) %>%
 <Div custom-style = "Table or chart note">
 a. \ \ \ CAPTND extract `r data_analysis_latest_date`</Div>
     
-<br>        
-    
 ## Distribution of PT referrals by age and sex
 
 There were `r agesex_total[[1,3]]` (`r agesex_total[[1,4]]`%) females and
@@ -278,11 +276,40 @@ for males.
 <Div custom-style = "Table or chart caption">Figure 1: Age distribution of PT referrals by sex, NHS Scotland, from `r date_label_5qt` to `r date_label`</Div>
 ```{r Referrals sex & age chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals/referrals_sex_age_PT.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals/referrals_sex_age_PT.png"), rel_path = FALSE)
 
 ```
     
-<br>        
+## Veteran or armed forces status of PT referrals
+
+Figure 2 shows the veteran or armed forces status of individuals referred to PT services
+in NHS Scotland, for the quarter ending `r date_label`. Of the `r ref_vet[[1,6]]`
+PT referrals in the latest quarter, `r ref_vet[[1,5]]` (`r ref_vet[[1,7]]`%)
+individuals were identified as a veteran or serving armed forces member at the 
+time of referral.  
+
+<Div custom-style = "Table or chart caption">Figure 2: Veteran or armed forces status of PT referrals, NHS Scotland, quarter ending `r date_label`</Div>
+```{r Referrals vet chart, fig.width=7.18, fig.height=3.31, include = TRUE}
+
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_vet_status/PT_refs_by_veteran.png"), rel_path = FALSE)
+
+```
+
+## Pregnancy/perinatal status of PT referrals
+
+Figure 3 shows the pregnancy and perinatal status of females referred to PT services
+in NHS Scotland, for the quarter ending `r date_label`. There were `r ref_ppmh[[1,5]]`
+(`r ref_ppmh[[1,7]]`%) females referred to PT across NHS Scotland in the most recent quarter
+who were recorded as 'currently pregnant'. A further `r ref_ppmh[[2,5]]` (`r ref_ppmh[[2,7]]`%) 
+females were referred to PT within a 12 month post natal period in the latest publication quarter.  
+
+<Div custom-style = "Table or chart caption">Figure 3: Pregnancy and perinatal status of female PT referrals, NHS Scotland, quarter ending `r date_label`</Div>
+```{r Referrals pregnancy/perinatal chart, fig.width=7.18, fig.height=3.31, include = TRUE}
+
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_ppmh/PT_refs_by_ppmh.png"), rel_path = FALSE)
+
+```   
+    
     
 ## Distribution of PT referrals by SIMD quintile
 
@@ -294,10 +321,10 @@ section for more information.
 
 This demonstrates that a higher demand for PT services exists in areas of higher deprivation.  
 
-<Div custom-style = "Table or chart caption">Figure 2: Total referrals to PT by SIMD quintile, NHS Scotland, quarter ending `r date_label`</Div>
+<Div custom-style = "Table or chart caption">Figure 4: Total referrals to PT by SIMD quintile, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Referrals SIMD chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals/ref_simd_plot_last_qt_PT.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals/referrals_simd_plot_last_qt_PT.png"), rel_path = FALSE)
 
 ```
     
@@ -337,7 +364,7 @@ c. "Other" includes pending referrals and not-known outcomes</Div>
     
 <br>        
     
-Figure 3 below shows the reported reason for referral non-acceptance in NHS Scotland
+Figure 5 below shows the reported reason for referral non-acceptance in NHS Scotland
 for the quarter ending `r date_label`. Please note that these are data under
 development and not all NHS boards are currently able to record this information.
 This accounts for the high proportion of referrals where non-acceptance reason
@@ -348,16 +375,14 @@ In PT the primary reason for referral non-acceptance was recorded as '
 The next most common reason for referral non-acceptance was recorded as
 '`r ref_rej_reasons[[2,4]]`' (`r ref_rej_reasons[[2,7]]`%)`r ifelse(ref_rej_reasons[[2,4]] == "Unsuitable", " - meaning that the patient is unsuitable for the service to which they have been referred. A patient may be deemed unsuitable for PT because their needs would be better met within another mental health service, e.g. psychiatry.", "")`.  
 
-<Div custom-style = "Table or chart caption">Figure 3: Reasons for non-accepted referrals, NHS Scotland, quarter ending `r date_label`</Div>
+<Div custom-style = "Table or chart caption">Figure 5: Reasons for non-accepted referrals, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Non-acceptance reason chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/non_acceptance_reason/PT_not_accepted_reason.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/non_acceptance_reason/PT_not_accepted_reason.png"), rel_path = FALSE)
 
 ```
     
-<br>        
-    
-Figure 4 shows the actions taken by services following referral non-acceptance in
+Figure 6 shows the actions taken by services following referral non-acceptance in
 NHS Scotland for the quarter ending `r date_label`. Again, it is important to
 note that some NHS boards are not able to record this information at the present
 time. This accounts for the high proportion of referrals where the recorded action
@@ -368,30 +393,52 @@ of individuals were '`r ref_rej_actions[[1,4]]`' (`r ref_rej_actions[[1,7]]`%),
 or  '`r ref_rej_actions[[2,4]]`' (`r ref_rej_actions[[2,7]]`%), meaning the
 individual was given further information on where to seek help.  
 
-<Div custom-style = "Table or chart caption">Figure 4: Actions taken following non-accepted referrals, NHS Scotland, quarter ending `r date_label`</Div>
+<Div custom-style = "Table or chart caption">Figure 6: Actions taken following non-accepted referrals, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Non-acceptance action chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/non_acceptance_action/PT_not_accepted_action.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/non_acceptance_action/PT_not_accepted_action.png"), rel_path = FALSE)
 
 ```
-    
-<br>        
     
 ## PT referral source
 
 The most common referral source to PT services, across NHS Scotland for the quarter 
 ending `r date_label`, was '`r ref_source[[1,4]]`'(`r ref_source[[1,7]]`%), followed 
-by '`r ref_source[[2,4]]`' (`r ref_source[[2,7]]`%) (Figure 5).  
+by '`r ref_source[[2,4]]`' (`r ref_source[[2,7]]`%) (Figure 7).  
 
-<Div custom-style = "Table or chart caption">Figure 5: Five most common sources of PT referrals, NHS Scotland, quarter ending `r date_label`</Div>
+<Div custom-style = "Table or chart caption">Figure 7: Five most common sources of PT referrals, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Referral source chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_ref_source/PT_refs_by_ref_source_top5.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_ref_source/PT_refs_by_ref_source_top5.png"), rel_path = FALSE)
 
 ```
     
-<br>        
-    
+## PT re-referrals
+
+Of the `r total_re_refs[[1,3]]` total PT referrals received during the 15 month publication period 
+across NHS Scotland, `r total_re_refs[[1,5]]`% (`r total_re_refs[[1,4]]`) were re-referrals to CAMHS. In this analysis, 
+a referral received within the 15 month publication period, regardless of acceptance
+status, was considered a re-referral if the received date was within 12 months of a 
+previous referral to the same health board for PT treatment. 
+
+When the acceptance status was considered, `r rej_accept_re_refs[[1,4]]` 
+(`r rej_accept_re_refs[[1,5]]`%) of the re-referrals received across NHS Scotland 
+for the 15 month publication period were for patients who'd had an accepted referral 
+within 12 months of a non-accepted referral to the same health board for PT treatment. 
+A breakdown of the non-acceptance reason and action for the initial referral, as well
+as a breakdown of re-referrals by health board can be viewed in the accompanying [data files](https://publichealthscotland.scot/publications/child-adolescent-and-psychological-therapies-national-dataset-captnd/child-and-adolescent-mental-health-services-in-child-adolescent-and-psychological-therapies-national-dataset-2-march-2027/).   
+
+## PT cross-boundary flow
+
+Across NHS Scotland, `r cross_border_refs[[1,5]]`% (`r cross_border_refs[[1,4]]`) of 
+total PT referrals for the quarter ending `r date_label` were for patients referred 
+for treatment within their health board of residence based on the postcode recorded at the time 
+of referral. The remaining proportion illustrates the cross-boundary flow of PT referrals 
+between health board regions, indicating when a referral for treatment 
+has been made for a patient to a health board that is outside their health board of residence 
+based on postcode at the time of referral. Breakdowns by health board and quarter can be seen 
+in the accompanying [data files](https://publichealthscotland.scot/publications/child-adolescent-and-psychological-therapies-national-dataset-captnd/psychological-therapies-in-child-adolescent-and-psychological-therapies-national-dataset-2-march-2027/).          
+        
 ## PT total appointments
 
 Across NHS Scotland, there were a total of `r figs_apps_qt$current_qt` appointments
@@ -431,8 +478,6 @@ flextable(table_data3, theme_fun = NULL) %>%
 <Div custom-style = "Table or chart note">
 a. \ \ \ CAPTND extract `r data_analysis_latest_date`</Div>
     
-<br>        
-    
 ## PT appointments by contact location
 
 The most common contact location in which PT appointments were 
@@ -440,16 +485,14 @@ conducted across NHS Scotland for the quarter ending `r date_label` was '`r appt
 (`r appt_loc[[1,7]]`%), followed by '`r appt_loc[[2,3]]`' (`r appt_loc[[2,7]]`%). 
 Contact location data were missing for `r appt_loc_missing_fig[[1,7]]`% 
 (`r appt_loc_missing_fig[[1,5]]`) of total PT appointments across NHS Scotland in
-the most recent quarter (Figure 6).  
+the most recent quarter (Figure 8).  
 
-<Div custom-style = "Table or chart caption">Figure 6: Five most common contact locations of PT appointments, NHS Scotland, quarter ending `r date_label`</Div>
+<Div custom-style = "Table or chart caption">Figure 8: Five most common contact locations of PT appointments, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Appointment loc chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_loc/PT_apps_by_loc_top5.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_loc/PT_apps_by_loc_top5.png"), rel_path = FALSE)
 
 ```
-    
-<br>        
     
 ## PT appointments by professional group
 
@@ -458,16 +501,14 @@ quarter ending `r date_label` was '`r prof_group[[1,3]]`' (`r prof_group[[1,7]]`
 followed by '`r prof_group[[2,3]]`' (`r prof_group[[2,7]]`%).
 Professional group data were missing for `r prof_group_missing_fig[[1,7]]`%
 (`r prof_group_missing_fig[[1,5]]`) of total PT appointments across NHS Scotland
-for the most recent quarter (Figure 7).  
+for the most recent quarter (Figure 9).  
 
-<Div custom-style = "Table or chart caption">Figure 7: Five most common professional groups conducting PT appointments, NHS Scotland, quarter ending `r date_label`</Div>
+<Div custom-style = "Table or chart caption">Figure 9: Five most common professional groups conducting PT appointments, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Professional group chart, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_prof/PT_apps_by_prof_top5.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_prof/PT_apps_by_prof_top5.png"), rel_path = FALSE)
 
 ```
-    
-<br>        
     
 ## PT first contact appointments
 
@@ -504,8 +545,6 @@ flextable(table_data4, theme_fun = NULL) %>%
 ```
 <Div custom-style = "Table or chart note">
 a. \ \ \ CAPTND extract `r data_analysis_latest_date`</Div>
-    
-<br>        
 
 There is a suggestion that the first contact DNA risk percentage has becoming more consistent
 across some geographical regions over the last 15 calendar months, which is likely 
@@ -513,33 +552,30 @@ because of the improving data quality in CAPTND. For PT, first contact DNA risk
 appeared highest across the West and North regions up until September 2025. Rates across the 
 East region have since increased in line with the rest of Scotland. This is likely 
 attributable to changes in methodologies used to extract data at board level in NHS Lothian, 
-rather than a true increase in patient DNAs (Figure 8) (see [Glossary](#glossary) section for more information).
+rather than a true increase in patient DNAs (Figure 10) (see [Glossary](#glossary) section for more information).
 
-
-<Div custom-style = "Table or chart caption">Figure 8: First contact DNA risk (%) by health board region, `r date_label_5qt` to `r date_label`^a^</Div>
+<Div custom-style = "Table or chart caption">Figure 10: First contact DNA risk (%) by health board region, `r date_label_5qt` to `r date_label`^a^</Div>
 ```{r Appointment DNA rate table, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_firstcon/dna_rate_trend_region_PT.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_firstcon/dna_rate_trend_region_PT.png"), rel_path = FALSE)
 
 ```
 <Div custom-style = "Table or chart note">
 a. Variability in first contact DNA risk in the East region between `r date_label_5qt` and `r date_label` are likely because of NHS Lothian updating the report used for data extraction at board level.</Div>
     
-<br>        
-    
 There are many factors which may influence patient DNA risk, of which relative deprivation
 may be one. Individuals from the most deprived areas were more likely
 to DNA a first contact appointment (`r figs_dna_simd[[1,10]]`%) compared with those from
 the least deprived areas (`r figs_dna_simd[[5,10]]`%) across NHS Scotland for the 
-quarter ending `r date_label` (Figure 9) 
+quarter ending `r date_label` (Figure 11) 
 (see [Variables reported](#variables-reported) section for more information).  
 
 \newpage
 
-<Div custom-style = "Table or chart caption">Figure 9: First contact DNA risk (%) by SIMD quintile, NHS Scotland, quarter ending `r date_label`</Div>
+<Div custom-style = "Table or chart caption">Figure 11: First contact DNA risk (%) by SIMD quintile, NHS Scotland, quarter ending `r date_label`</Div>
 ```{r Appointment DNA rate by SIMD table, fig.width=7.18, fig.height=3.31, include = TRUE}
 
-knitr::include_graphics(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_firstcon/dna_simd_plot_last_qt_PT.png"))
+knitr::include_graphics(paste0("/PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/appointments_firstcon/dna_simd_plot_last_qt_PT.png"), rel_path = FALSE)
 
 ```
     

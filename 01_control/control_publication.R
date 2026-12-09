@@ -38,8 +38,8 @@ summarise_referral_demographics(df) #sex, age & SIMD with rates
 summarise_referrals_lac(df)
 summarise_referrals_prot(df)
 summarise_referrals_ethnicity(df)
-#summarise_referrals_ppmh()
-#summarise_referrals_veteran()
+summarise_referrals_ppmh(df)
+summarise_referrals_veteran(df)
 #summarise_referral_reason()
 
 # additional appointment vars nov '24
@@ -83,8 +83,8 @@ create_table_basic_opti()
 create_stemleaf_ref_sex_age(ds = "CAMHS")
 create_stemleaf_ref_sex_age(ds = "PT")
 
-create_bar_chart_refs_simd("CAMHS", "rej_referrals")
-create_bar_chart_refs_simd("PT", "rej_referrals")
+create_bar_chart_refs_simd("CAMHS", "referrals")
+create_bar_chart_refs_simd("PT", "referrals")
 
 create_bar_chart_non_acceptance_reason(ds = "CAMHS") 
 create_bar_chart_non_acceptance_reason(ds = "PT") 
@@ -108,8 +108,8 @@ create_bar_chart_prot("CAMHS")
 #create_bar_chart_prot("PT")
 
 create_bar_chart_lac()
-#create_bar_chart_veteran()
-#create_bar_chart_ppmh()
+create_bar_chart_veteran()
+create_bar_chart_ppmh()
 
 create_bar_charts_ref_source("CAMHS")
 create_bar_charts_ref_source("PT")
