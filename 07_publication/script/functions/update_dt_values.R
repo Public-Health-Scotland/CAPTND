@@ -259,29 +259,26 @@ update_dt_values <- function(wb){
   addStyle(wb, sheet = "Tab 8", style = style_date, cols = 2, rows = 15:19, stack = TRUE)
   
   #Tab 9
-  tot_dnas_latest <- read_parquet(paste0(shorewise_pub_data_dir, "/appointments_att/apps_att_qt_hb.parquet")) |>
-    filter(Attendance == 'Patient DNA') |>
-    select(!!sym(dataset_type_o), !!(hb_name_o), app_quarter_ending, dna_count = apps_att, total_apps, 
-           dna_rate = prop_apps_att) |>
-    mutate(dna_rate = dna_rate/100) |>
+  tot_appts_latest <- read_parquet(paste0(shorewise_pub_data_dir, "/appointments_att/apps_att_qt_hb.parquet")) |>
+    #filter(Attendance == 'Patient DNA') |>
+    select(!!sym(dataset_type_o), !!(hb_name_o), app_quarter_ending, apps_att, total_apps, prop_apps_att) |>
+    #mutate(dna_rate = dna_rate/100) |>
     right_join(df_ds_hb_name, by = c("dataset_type", "hb_name")) |> 
     mutate(!!sym(hb_name_o) := factor(!!sym(hb_name_o), levels = hb_vector)) |> 
-    group_by(app_quarter_ending, !!sym(dataset_type_o), !!sym(hb_name_o)) |>
-    ungroup() |>
     arrange(!!dataset_type_o, !!hb_name_o) |>
     filter(dataset_type == dataset_choice)
   
   writeData(wb, sheet = "Tab 9 Data", 
-            x = tot_dnas_latest,  
+            x = tot_appts_latest,  
             startCol = 2, startRow = 2, headerStyle = style_text, colNames = FALSE)
-  addStyle(wb, sheet = "Tab 9", style = style_count, cols = 3, rows = 14:18, stack = TRUE)
-  addStyle(wb, sheet = "Tab 9", style = style_count, cols = 4, rows = 14:18, stack = TRUE)
-  addStyle(wb, sheet = "Tab 9", style = createStyle(halign = "right"), cols = 5, rows = 14:18, stack = TRUE)
+  addStyle(wb, sheet = "Tab 9", style = style_count, cols = 3, rows = 15:19, stack = TRUE)
+  addStyle(wb, sheet = "Tab 9", style = style_count, cols = 4, rows = 15:19, stack = TRUE)
+  addStyle(wb, sheet = "Tab 9", style = createStyle(halign = "right"), cols = 5, rows = 15:19, stack = TRUE)
   
   writeData(wb, sheet = "Tab 9", 
             x = df_quarts,  
-            startCol = 2, startRow = 14, headerStyle = style_date, colNames = FALSE)
-  addStyle(wb, sheet = "Tab 9", style = style_date, cols = 2, rows = 14:18, stack = TRUE)
+            startCol = 2, startRow = 15, headerStyle = style_date, colNames = FALSE)
+  addStyle(wb, sheet = "Tab 9", style = style_date, cols = 2, rows = 15:19, stack = TRUE)
   
   
   #Tab 10
