@@ -130,27 +130,46 @@ append_quarter_ending <- function(df, date_col){
 }
 
 #count by health of treatment
+
+month_end <- ceiling_date(month_end, unit = "month") -1
+
 markdown_df <- df |>
   filter(ref_rec_date_opti >= month_start & ref_rec_date_opti <= month_end) |> # apply date range filter
   lazy_dt() |> 
   group_by(dataset_type, hb_name, ucpn, patient_id) |> 
   slice(1) |> ungroup() |>
   as.data.frame() |> 
-  select(dataset_type, treatment_hb = hb_name, ref_rec_date_opti, hscp2019name, ref_acc_last_reported) |>
+  select(dataset_type, treatment_hb = hb_name, ref_rec_date_opti, hscp2019name) |>
   left_join(hb_hscp_lookup, by = "hscp2019name") |> #join lookup to determine hb of residence
   append_quarter_ending(date_col = "ref_rec_date_opti") |>
-  select(dataset_type, treatment_hb, residence_hb = hb_residence, 
-         ref_acc_last_reported, quarter_ending) |>
-  group_by(dataset_type, treatment_hb, residence_hb, referral_status = ref_acc_last_reported, quarter_ending) |>
+  select(dataset_type, treatment_hb, residence_hb = hb_residence, quarter_ending) |>
+  group_by(dataset_type, treatment_hb, residence_hb, quarter_ending) |>
   mutate(residence_hb = case_when(is.na(residence_hb) ~ 'Unknown residency',
                                   TRUE ~ residence_hb),
-         referral_status = as.character(referral_status),
-         referral_status = case_when(referral_status == '1' ~ 'Accepted',
-                                     referral_status == '2' ~ 'Not accepted',
-                                     referral_status == '3' ~ 'Pending',
-                                     TRUE ~ referral_status),
          patient_count = n()) |>
   distinct() |> ungroup() |>
   arrange(dataset_type, quarter_ending, residence_hb, desc(patient_count))
+
+
+#inline perc values
+#treated in own health board
+save_as_parquet <- function(df, path){
+  n_cpus <- as.numeric(parallelly::availableCores())
+  arrow::set_cpu_count(n_cpus)
+  arrow::write_parquet(df, 
+                       sink = paste0(path, ".parquet"),
+                       compression = "zstd")
+}
+
+treat_perc_df <- markdown_df |>
+  group_by(dataset_type, quarter_ending) |>
+  mutate(tot_refs = sum(patient_count)) |>
+  filter(treatment_hb == residence_hb) |>
+  mutate(ref_own_hb = sum(patient_count),
+         perc = round(ref_own_hb/tot_refs*100, 1)) |>
+  select(dataset_type, quarter_ending, tot_refs, ref_own_hb, perc) |>
+  distinct() |>
+  save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/cross_border_ref_flow"))
+  
 
 

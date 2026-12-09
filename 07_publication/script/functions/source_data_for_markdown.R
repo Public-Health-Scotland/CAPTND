@@ -96,6 +96,39 @@ ref_child_prot <- read_parquet(
   arrange(prot_label) |> 
   mutate(across(everything(), ~prettyNum(., big.mark = ",")))
 
+# veteran/armed forces status
+vet_status <- c('Yes', 'No', 'Not known', 'Data missing')
+
+ref_vet <- read_parquet(
+  paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_vet_status/referrals_vets_qt_hb.parquet")) |>
+  filter(dataset_type == "PT",
+         ref_quarter_ending == month_end,
+         hb_name == "NHS Scotland") |>
+  arrange(desc(count)) |>
+  group_by(hb_name, ref_quarter_ending) |> 
+  mutate(total = sum(count),
+         prop = round ( count / total * 100 , 1),
+         vet_label = factor(vet_label, levels = vet_status)) |>
+  arrange(vet_label) |> 
+  mutate(across(everything(), ~prettyNum(., big.mark = ",")))
+
+# pregnancy/perinatal status
+ppmh_status <- c('Currently pregnant', 'Post natal (within 12 months)',
+                 'Not pregnant', 'Not applicable', 'Not known', 'Data missing')
+
+ref_ppmh <- read_parquet(
+  paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_ppmh/referrals_ppmh_qt_hb.parquet")) |>
+  filter(dataset_type == "PT",
+         ref_quarter_ending == month_end,
+         hb_name == "NHS Scotland") |>
+  arrange(desc(count)) |>
+  group_by(hb_name, ref_quarter_ending) |> 
+  mutate(total = sum(count),
+         prop = round ( count / total * 100 , 1),
+         preg_perinatal = factor(preg_perinatal, levels = ppmh_status)) |>
+  arrange(preg_perinatal) |> 
+  mutate(across(everything(), ~prettyNum(., big.mark = ",")))
+
 # for referral source
 ref_source <- read_parquet(
   paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_", data_analysis_latest_date, "/shorewise_publication/data/referrals_by_ref_source/ref_source_quarter_hb.parquet")) |>
@@ -150,6 +183,26 @@ ref_rej_actions <- read_parquet(
   arrange(desc(prop)) |> # arrange by % so can dynamically set most common option
   mutate(across(everything(), ~prettyNum(., big.mark = ","))) 
 
+#cross border referral flow
+cross_border_refs <- read_parquet(
+  paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/cross_border_ref_flow.parquet")) |>
+  filter(dataset_type == dataset_choice,
+         quarter_ending == month_end) |>
+  mutate(across(everything(), ~prettyNum(., big.mark = ","))) 
+  
+#prop of total referrals that were re-referrals
+total_re_refs <- read_parquet(
+  paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/total_re_referrals.parquet")) |>
+  filter(dataset_type == dataset_choice,
+         hb_name == 'NHS Scotland') |>
+  mutate(across(everything(), ~prettyNum(., big.mark = ","))) 
+
+#prop of re-referrals that were for patient rejected then accepted
+rej_accept_re_refs <- read_parquet(
+  paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/rej_accept_re_referrals.parquet")) |>
+  filter(dataset_type == dataset_choice,
+         hb_name == 'NHS Scotland') |>
+  mutate(across(everything(), ~prettyNum(., big.mark = ",")))
 
 # Appointments ----------------------------
 
