@@ -14,7 +14,7 @@ create_bar_chart_veteran <- function(){
 # plot
 df_vets <- df_vet |> #latest quarter NHSScotland
   filter(!!sym(hb_name_o) == 'NHS Scotland',
-         ref_quarter_ending == max(ref_quarter_ending)) |>
+         ref_quarter_ending == month_end) |>
   
   #mutate(vet_label = case_when(vet_label == "Data missing" ~ "Not known", TRUE ~ vet_label)) |> 
   group_by(!!sym(hb_name_o), vet_label) |>
