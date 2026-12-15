@@ -7,7 +7,7 @@
 
 #df <- read_parquet(paste0(root_dir,'/swift_glob_completed_rtt.parquet'))
 
-month_end <- as.Date("2026-09-01")
+month_end <- as.Date("2026-10-01")
 month_start <- lubridate::`%m-%`(as.Date(month_end), lubridate::period(months = 14))
 
 #% of patients treated in their own health board area
@@ -168,8 +168,8 @@ treat_perc_df <- markdown_df |>
   mutate(ref_own_hb = sum(patient_count),
          perc = round(ref_own_hb/tot_refs*100, 1)) |>
   select(dataset_type, quarter_ending, tot_refs, ref_own_hb, perc) |>
-  distinct() |>
-  save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/cross_border_ref_flow"))
+  distinct() #|>
+  #save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/cross_border_ref_flow"))
   
 
 

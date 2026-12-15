@@ -73,8 +73,8 @@ re_ref_rate <- re_ref_denominator |>
                       .groups = "drop")) |>
   mutate(prop = round(count/total*100, 1)) |>
   select(dataset_type, hb_name, tot_re_refs = total, rej_accept_re_refs = count, prop) |>
-  # write.xlsx("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/data/re_referral_rate_data.xlsx")
-  save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/rej_accept_re_referrals"))
+  write.xlsx("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/data/re_referral_rate_data.xlsx")
+  #save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/rej_accept_re_referrals"))
 
 #proportion of total referrals that were re-referrals
 total_refs <- all_referrals |>
@@ -84,13 +84,6 @@ total_refs <- all_referrals |>
                            TRUE ~ total), 
          prop = round(total/pub_total*100, 1)) |>
   select(dataset_type, hb_name, tot_refs = pub_total, tot_re_refs = total, prop) |>
-  #write.xlsx("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/data/total_re_referral_rate_data.xlsx")
-  save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/total_re_referrals"))
-
-
-
-
-
-
-
+  write.xlsx("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/data/total_re_referral_rate_data.xlsx")
+  #save_as_parquet(paste0("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/output/analysis_",data_analysis_latest_date, "/shorewise_publication/data/referrals/total_re_referrals"))
 

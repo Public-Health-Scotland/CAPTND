@@ -1,38 +1,44 @@
 
-#re-referral data frame
-re_ref_df_12mth_rej_acc <- df |>
-  remove_borders_int_refs() |>
-  filter(record_type_label == 'Referral') |>
+#publication period
+month_end <- as.Date("2026-09-01")
+month_start <- as.Date(month_end - months(14))
+
+#follow up period
+follow_up_end <- as.Date(ceiling_date(month_end, "month") - days(1) - months(12)) 
+follow_up_start <- as.Date(month_start - months(12))
+
+df_single_row <- df |> 
+  lazy_dt() |> 
+  group_by(!!!syms(data_keys)) |> 
+  slice(1) |> 
+  ungroup() |> 
+  as.data.frame() |> 
+  add_sex_description() |> 
+  tidy_age_group_order() |>
+  remove_borders_int_refs()
+
+# all patient re-referrals within 12 months in dataset 
+all_re_referrals <- df_single_row |>
   select(dataset_type, hb_name, ucpn, chi, ref_rec_date_opti, ref_acc_last_reported, 
          ref_rej_date, ref_rej_reason, ref_rej_act) |>
   distinct() |>
   arrange(chi, ref_rec_date_opti) |>
   group_by(dataset_type, hb_name, chi) |>
-  mutate(count = n_distinct(ucpn)) |>
-  filter(count >= 2) |>
+  mutate(count = n_distinct(ucpn)) |> ungroup() |>
+  filter(count >= 2)
+
+#re-referrals within 12 months that have taken place during 15 month publication period 
+all_re_ref_pub_period <- all_re_referrals|>
+  group_by(dataset_type, hb_name, chi) |>
+  arrange(ref_rec_date_opti, .by_group = TRUE) |>
   mutate(last_ref_date = lag(ref_rec_date_opti),
          last_acc_status = lag(ref_acc_last_reported),
          last_ref_rej_reason = lag(ref_rej_reason),
          last_ref_rej_action = lag(ref_rej_act)) |>
-  filter(!is.na(last_ref_date),
-         last_ref_date >= ref_rec_date_opti %m-% months(12)) |>
-  ungroup() |> select(-count) |>
-  append_quarter_ending(date_col = "ref_rec_date_opti") 
-
-re_ref_complete <- re_ref_df_12mth_rej_acc |>
-  filter(ref_acc_last_reported == 1 & last_acc_status == 2,
-         ref_rec_date_opti >= month_start) |>
-  group_by(dataset_type, hb_name) |>
-  summarise(count = n()) |> ungroup() |>
-  group_by(dataset_type) %>%
-  bind_rows(summarise(.,
-                      across(where(is.numeric), sum),
-                      across(!!sym(hb_name_o), ~"NHS Scotland"),
-                      .groups = "drop")) |>
-  mutate(count = case_when(is.na(count) ~ 0,
-                           TRUE ~ count)) |>
-  arrange(dataset_type, hb_name) |>
-  write.xlsx("//PHI_conf/MentalHealth5/CAPTND/CAPTND_shorewise/data/referral_rej_acc_data.xlsx")
+  filter(ref_rec_date_opti >= month_start & ref_rec_date_opti <= month_end,
+         last_ref_date >= follow_up_start,
+         last_ref_date >= ref_rec_date_opti %m-% months(12),
+         !is.na(last_ref_date)) |> ungroup()
 
 
 #referral rejection reason
@@ -41,9 +47,8 @@ lookup_rej_reason <- import('../../../data/captnd_codes_lookup.xlsx', which = 'R
          ref_rej_reason_desc = Rej_Reason) |> 
   select(1:2)
 
-non_acceptance_reason <- re_ref_df_12mth_rej_acc |>
-  filter(ref_acc_last_reported == 1 & last_acc_status == 2,
-         quarter_ending >= month_start) |>
+non_acceptance_reason <- all_re_ref_pub_period |>
+  filter(ref_acc_last_reported == 1 & last_acc_status == 2) |>
   group_by(dataset_type, hb_name, last_ref_rej_reason) |>
   summarise(count = n()) |>
   group_by(dataset_type, last_ref_rej_reason) %>%
@@ -97,9 +102,8 @@ lookup_rej_action <- import('../../../data/captnd_codes_lookup.xlsx', which = 'R
          ref_rej_act_desc = Rej_Action) |> 
   select(1:2)
 
-non_acceptance_action <- re_ref_df_12mth_rej_acc |>
-  filter(ref_acc_last_reported == 1 & last_acc_status == 2,
-         quarter_ending >= month_start) |>
+non_acceptance_action <- all_re_ref_pub_period |>
+  filter(ref_acc_last_reported == 1 & last_acc_status == 2) |>
   group_by(dataset_type, hb_name, last_ref_rej_action) |>
   summarise(count = n()) |>
   group_by(dataset_type, last_ref_rej_action) %>%
