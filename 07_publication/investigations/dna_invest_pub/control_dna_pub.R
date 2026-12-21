@@ -7,7 +7,7 @@
 
 # Step 1: Enter last month of data to include in publication --------------
 
-month_end <- "2026-06-01"
+month_end <- "2026-09-01"
 
 # Step 2 - Run these scripts in sequence ----------------------------------
 source("./07_publication/script/chapters/2_load_functions.R")
