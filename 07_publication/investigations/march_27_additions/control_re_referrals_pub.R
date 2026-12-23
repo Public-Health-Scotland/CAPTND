@@ -22,7 +22,6 @@ source('./07_publication/investigations/march_27_additions/summarise_reref_rej_a
 
 
 # 3 - Analyse Data --------------------------------------------------------
-
 re_referral_totals(df)
 re_referral_rej_act_reason(df)
 
